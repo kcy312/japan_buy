@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>日本藥妝必買採購清單 🇯🇵</title>
+  <title>日本藥妝必買採購清單</title>
   <style>
     :root {
       --bg-base: #f5f8fc;
@@ -31,33 +31,32 @@
       color: var(--text);
       padding-bottom: 68px;
       background-color: var(--bg-base);
-      /* 日系藥妝・購物袋・口紅・膠囊微紋理背景 */
       background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23cbd5e1' stroke-width='1.5' stroke-opacity='0.42'%3E%3Crect x='24' y='26' width='22' height='26' rx='4'/%3E%3Cpath d='M30 26v-4a5 5 0 0 1 10 0v4'/%3E%3Crect x='106' y='24' width='14' height='28' rx='7' transform='rotate(28 113 38)'/%3E%3Cline x1='107' y1='35' x2='119' y2='41'/%3E%3Cpath d='M34 102h12v22H34z'/%3E%3Cpath d='M36 102v-9l8-4v13'/%3E%3Ccircle cx='114' cy='112' r='13'/%3E%3Ccircle cx='110' cy='109' r='1.5' fill='%23cbd5e1'/%3E%3Ccircle cx='118' cy='109' r='1.5' fill='%23cbd5e1'/%3E%3Cpath d='M109 116q5 4 10 0'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 160px 160px;
     }
 
-    /* 頂部 Hero 橫幅 */
     .hero {
       position: relative;
-      height: 210px;
+      height: 205px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: #ffffff;
-      padding: 20px 16px 28px;
+      padding: 20px 16px 26px;
       overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(15, 34, 58, 0.35) 0%, rgba(15, 34, 58, 0.68) 100%),
-        url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.35), transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(167, 243, 208, 0.25), transparent 45%),
+        linear-gradient(135deg, #0c4a6e 0%, #0369a1 52%, #0284c7 100%);
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -71,20 +70,20 @@
 
     .hero h1 {
       margin: 0 0 6px;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
 
     .hero p {
       margin: 0;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       font-weight: 500;
+      padding: 0 8px;
     }
 
-    /* 膠囊分頁導覽列 */
     .nav-wrapper {
       position: sticky;
       top: 0;
@@ -153,7 +152,6 @@
       color: #ffffff;
     }
 
-    /* 右側暖黃色新增按鈕（仿截圖編輯按鈕） */
     .edit-pill-btn {
       flex: 0 0 auto;
       background: var(--amber-bg);
@@ -178,7 +176,6 @@
       padding: 6px 12px 16px;
     }
 
-    /* 進度標題卡片（仿截圖雪國行李打包清單卡片） */
     .progress-card {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -253,3 +250,975 @@
 
     .progress-bar {
       height: 100%;
+      background: var(--primary-grad);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .toolbar-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sub);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .pill-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #7dd3fc;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .item-card.checked {
+      background: var(--green-soft);
+      border-color: #a7f3d0;
+    }
+
+    .item-card.skip {
+      opacity: 0.48;
+      background: #f1f5f9;
+    }
+    .item-card.skip .item-content,
+    .item-card.skip .item-title,
+    .item-card.skip .item-reason,
+    .item-card.skip .badge {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: #64748b;
+    }
+
+    .check-wrap { padding-top: 2px; }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .item-content {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-hot { background: #fff0e6; color: #c85a17; }
+    .badge-good { background: #e0f2fe; color: #0369a1; }
+    .badge-mid { background: #f1f5f9; color: #475569; }
+    .badge-bad { background: #fee2e2; color: #b91c1c; }
+    .badge-custom { background: #f3e8ff; color: #7e22ce; }
+
+    .item-reason {
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .mini-btn.edit-btn { background: #ffffff; }
+
+    .item-card.skip .skip-btn {
+      background: #334155;
+      color: #ffffff;
+      border-color: #334155;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 11px;
+    }
+
+    .ov-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease;
+    }
+    .ov-card:active { transform: scale(0.98); }
+
+    .ov-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .ov-title { font-size: 16px; font-weight: 800; }
+    .ov-arrow { font-size: 12px; color: var(--primary); font-weight: 700; }
+    .ov-meta { font-size: 12px; color: var(--sub); margin-bottom: 10px; }
+
+    .empty {
+      text-align: center;
+      padding: 42px 16px;
+      color: var(--sub);
+      font-size: 14px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+    }
+
+    .bottom-actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 24px;
+      box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.16);
+      animation: slideUp 0.18s ease-out;
+    }
+    @media (min-width: 600px) {
+      .modal-box { border-radius: 18px; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; }
+
+    .close-modal {
+      border: none;
+      background: #f1f5f9;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--primary); }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      background: var(--primary-grad);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      border: 1px solid #fecaca;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-pill">JAPAN SHOPPING CHECKLIST</div>
+    <h1>日本藥妝必買採購清單</h1>
+    <p id="heroSubtitle">點擊項目即可打勾，點「不買」自動劃除，系統自動記憶狀態</p>
+  </section>
+
+  <div class="nav-wrapper">
+    <div class="nav-bar-inner">
+      <nav class="nav-capsule-group" id="navTabs"></nav>
+      <button class="edit-pill-btn" id="openAddBtn" type="button">＋ 新增</button>
+    </div>
+  </div>
+
+  <main id="pageContainer"></main>
+
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">新增採購品項</h3>
+        <button class="close-modal" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <form id="itemForm">
+        <input type="hidden" id="editItemId" />
+        <div class="form-group">
+          <label for="itemCat">所屬分頁分類</label>
+          <select id="itemCat" required>
+            <option value="Canmake">Canmake</option>
+            <option value="CEZANNE">CEZANNE</option>
+            <option value="其他美妝">其他美妝</option>
+            <option value="保養髮品">保養髮品</option>
+            <option value="藥品保健">藥品保健</option>
+            <option value="雜貨零食">雜貨零食</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemName">商品名稱 / 色號 *</label>
+          <input type="text" id="itemName" placeholder="例如：&be 雙色遮瑕盤 #淺色" required />
+        </div>
+        <div class="form-group">
+          <label for="itemTag">標籤分類</label>
+          <select id="itemTag">
+            <option value="custom">自訂想買</option>
+            <option value="hot">必買熱門</option>
+            <option value="good">推薦</option>
+            <option value="mid">觀望／普通</option>
+            <option value="bad">避雷／不推</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemReason">備註 / 推薦理由 / 價格通路</label>
+          <textarea id="itemReason" rows="3" placeholder="例如：松本清限定、代買、日幣 3,850 円..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-danger" id="deleteItemBtn" style="display:none;">刪除</button>
+          <button type="submit" class="btn-primary">儲存品項</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = [
+      { id: "overview", icon: "📊", label: "總覽", desc: "6 大分類採購總進度與快速切換" },
+      { id: "Canmake", icon: "🎀", label: "Canmake", desc: "點擊項目即可打勾，系統會自動記憶狀態" },
+      { id: "CEZANNE", icon: "🌸", label: "CEZANNE", desc: "點擊項目即可打勾，系統會自動記憶狀態" },
+      { id: "其他美妝", icon: "💄", label: "其他美妝", desc: "KISSME、ROSY ROSA、專櫃與開架精選" },
+      { id: "保養髮品", icon: "🧴", label: "保養髮品", desc: "卸妝、臉部保濕、唇手足與護髮產品" },
+      { id: "藥品保健", icon: "💊", label: "藥品保健", desc: "常備藥品、維他命軟糖與眼藥水" },
+      { id: "雜貨零食", icon: "🛍️", label: "雜貨零食", desc: "衣物去漬、口腔護理、睡眠好物與伴手禮" }
+    ];
+
+    const DEFAULT_ITEMS = [
+      { id: "cm1", cat: "Canmake", name: "臥蠶淚袋專用盤（Plumpuku 01 / 02）", stats: "4次｜3推 1普", tag: "hot", reason: "霧面打底、珠光提亮與陰影一盤搞定，新手盲畫不翻車，02粉色系最推；少數評持久與顯色偏弱。" },
+      { id: "cm2", cat: "Canmake", name: "巧麗腮紅組（Powder Cheeks 愛心浮雕新版）", stats: "3次｜2推 1普", tag: "hot", reason: "細緻珍珠光澤、妝效澎潤，#P01杏仁草莓色連打亮都省了；重複疊加太多易顯紋理顆粒。" },
+      { id: "cm3", cat: "Canmake", name: "全方位遮瑕組（三色遮瑕盤 #04 等）", stats: "3次｜1推 2普", tag: "mid", reason: "遮瑕力高可調色，適合遮痘痘斑點；膏體偏乾，遮眼下黑眼圈容易乾卡。" },
+      { id: "cm4", cat: "Canmake", name: "水潤柔光打亮霜（Munyutto Highlighter）", stats: "3次｜1推 2不推", tag: "bad", reason: "水光感強但使用不當會帶走底妝、容易顯毛孔，油肌務必避開（出油後易災難）。" },
+      { id: "cm5", cat: "Canmake", name: "睫毛膏（非金屬刷頭款 / 01 / V01）", stats: "2次｜2推", tag: "good", reason: "完全不結塊、持久度極佳（比金屬頭款更不暈不掉），搭配燙睫毛器效果更神。" },
+      { id: "cm6", cat: "Canmake", name: "小顏修容餅（Shading Powder #01 / #05）", stats: "2次｜2推", tag: "good", reason: "#01顯色度高適合側臉輪廓修容；#05色調自然不會泛紅或顯髒。" },
+      { id: "cm7", cat: "Canmake", name: "腮紅霜／水潤腮紅霜（Cream Cheek #23 / #24 / P06）", stats: "2次｜2推", tag: "good", reason: "用手指也很好推開、能與底妝完美融合不卡色，有霧面與珠光（P系列）可選。" },
+      { id: "cm8", cat: "Canmake", name: "花漾戀愛修容組（Glow Fleur Cheeks）", stats: "2次｜2推", tag: "good", reason: "粉質細緻、附單獨打亮區，妝感清淡柔和不易顯紋理、新手好上手（新版更優秀）。" },
+      { id: "cm9", cat: "Canmake", name: "舒芙蕾眼彩組（Silky Souffle Eyes）", stats: "2次｜2推", tag: "good", reason: "粉質軟糯服貼、珠光非常細緻清淡漂亮、持久度不錯，喜歡自然妝感大推。" },
+      { id: "cm10", cat: "Canmake", name: "棉花糖蜜粉餅（Marshmallow Finish Powder）", stats: "2次｜1推 1普", tag: "mid", reason: "柔焦毛孔效果好、粉質綿密柔霧感；遮瑕度普通、不控油，大乾肌與大油肌不適合。" },
+      { id: "cm11", cat: "Canmake", name: "豐潤美唇染唇膏（Muchipuru Tint #03）", stats: "2次｜1推 1普", tag: "mid", reason: "整體顯色度高、妝感飽滿；但有評價認為不夠潤、有小涼感且持久度偏低。" },
+      { id: "cm12", cat: "Canmake", name: "睫毛復活液（Quick Lash Curler 黑色款）", stats: "2次｜1推 1不推", tag: "mid", reason: "可塑造束感睫毛；但膏體容易整坨黏在刷頭上結塊、卸妝麻煩。" },
+      { id: "cm13", cat: "Canmake", name: "淚袋細芯遮瑕筆（3mm 細芯臥蠶筆）", stats: "2次｜2不推", tag: "bad", reason: "質地偏硬、膏體容易結塊卡紋，臥蠶筆對決中直接落敗。" },
+      { id: "cm14", cat: "Canmake", name: "眼線膠筆（推薦 #02 深咖啡）", stats: "1次｜1推", tag: "good", reason: "滑順好畫不暈染，美妝博主直接囤超多支。" },
+      { id: "cm15", cat: "Canmake", name: "睫毛卸妝棒", stats: "1次｜1推", tag: "good", reason: "像睫毛膏一樣的刷頭設計，直接塗在睫毛上擦掉即可輕鬆卸除。" },
+      { id: "cm16", cat: "Canmake", name: "絲滑透亮打亮餅（烤餅打亮）", stats: "1次｜1推", tag: "good", reason: "烤餅粉質細緻、亮度可堆疊、不太顯紋理，新手也好上手。" },
+      { id: "cm17", cat: "Canmake", name: "小巧眼影調色盤（#03 粉色調 / 全霧面款）", stats: "1次｜1推", tag: "good", reason: "霧面粉質細緻、顯色與持久度高，小小一盤搞定眼影、臥蠶與眼線（全霧面款最值得收）。" },
+      { id: "cm18", cat: "Canmake", name: "完美霧面眉影盤（#09）", stats: "1次｜1推", tag: "good", reason: "全霧面、粉質細緻，適合淡顏自然妝，可兼顧眉毛與眼影。" },
+      { id: "cm19", cat: "Canmake", name: "金屬刷頭睫毛膏（Metalook Mascara）", stats: "1次｜1推", tag: "good", reason: "妝感非常自然、適合刷稀疏下睫毛、膏體沾取量適中不結塊。" },
+      { id: "cm20", cat: "Canmake", name: "護唇全系列（磨砂膏/精華/晚安唇膜/新版透明唇蜜）", stats: "1次｜1推", tag: "good", reason: "護唇類表現都很不錯；新版藍色透明唇蜜有涼感且採用矽膠刷頭更清潔（舊款易染色）。" },
+      { id: "cm21", cat: "Canmake", name: "武士刀眉筆（#01）", stats: "1次｜1推", tag: "good", reason: "武士刀筆芯很好勾勒、顯色度適中。" },
+      { id: "cm22", cat: "Canmake", name: "凹凸毛孔修飾霜（01 / 02 舒芙蕾妝前）", stats: "1次｜1推", tag: "good", reason: "填補凹陷效果佳，修飾毛孔與凹凸不平有感，毛孔對決勝出。" },
+      { id: "cm23", cat: "Canmake", name: "絲滑保濕蜜粉", stats: "1次｜1普", tag: "mid", reason: "保濕型蜜粉、粉撲親膚適合乾性膚質，但粉質表現普通。" },
+      { id: "cm24", cat: "Canmake", name: "棉花糖蜜粉餅 ~Abloom~（五色校色版）", stats: "1次｜1普", tag: "mid", reason: "包裝可愛，但粉質普通、不持妝、容易斑駁，內附粉撲廉價。" },
+      { id: "cm25", cat: "Canmake", name: "液態珠光眼影（#05）", stats: "1次｜1普", tag: "mid", reason: "推開不會太快乾、閃度漂亮，但05色號較普通。" },
+      { id: "cm26", cat: "Canmake", name: "雙色亮片眼影（Lame Mania）", stats: "1次｜1普", tag: "mid", reason: "超亮金閃，但會小掉亮片、黏著度普通。" },
+      { id: "cm27", cat: "Canmake", name: "三色眼影（Juicy Pure Eyes）", stats: "1次｜1普", tag: "mid", reason: "粉質與持久度不錯、好攜帶，但亮片顆粒比較粗。" },
+      { id: "cm28", cat: "Canmake", name: "眼影打底膏（軟管/盒裝兩款）", stats: "1次｜1普", tag: "mid", reason: "雖能讓眼影顯色但用量要極小，有其他替代方法可不用買。" },
+      { id: "cm29", cat: "Canmake", name: "毛孔修飾膏（Poreless Airy Base）", stats: "1次｜1普", tag: "mid", reason: "少量疊加有效柔焦毛孔且不與底妝打架，但必須卸乾淨否則易致粉刺災難。" },
+      { id: "cm30", cat: "Canmake", name: "水潤光澤妝前乳", stats: "1次｜1不推", tag: "bad", reason: "雖有珠光與潤色但需做好保濕，市面上類似替代品很多、不用特別買。" },
+      { id: "cm31", cat: "Canmake", name: "氣墊粉餅（粉色殼）", stats: "1次｜1不推", tag: "bad", reason: "粉質不細緻、暗沉嚴重、不控油、不持妝、遮瑕度中下。" },
+      { id: "cm32", cat: "Canmake", name: "小巧亮片盤（S01 / S02 八色純亮片盤）", stats: "1次｜1不推", tag: "bad", reason: "亮片不細緻、沒有底色、抓不牢會狂掉亮片散落全臉。" },
+      { id: "cm33", cat: "Canmake", name: "水潤唇膏／染色唇彩系列", stats: "1次｜1不推", tag: "bad", reason: "質地很乾、易顯唇紋。" },
+      { id: "cm34", cat: "Canmake", name: "絲滑豐潤唇膏（粉色金屬殼）", stats: "1次｜1不推", tag: "bad", reason: "顏色帶螢光感、不自然。" },
+
+      { id: "cz1", cat: "CEZANNE", name: "臥蠶遮瑕筆（亮眼修飾臥蠶筆）", stats: "5次｜4推 1普", tag: "hot", reason: "手殘黨必備，好上色又滑順，輕畫一筆就澎潤自然（推01/02/米白），臥蠶筆對決直接勝出。" },
+      { id: "cz2", cat: "CEZANNE", name: "單色腮紅（Cheek Brush #03 / #04）", stats: "4次｜4推", tag: "hot", reason: "新手友善、顯色可疊加、刷出清透血色感，內附刷毛很軟；#04草莓牛奶色超嫩、#03適合新手。" },
+      { id: "cz3", cat: "CEZANNE", name: "毛孔隱形遮瑕膏／毛孔底霜", stats: "4次｜1推 1普 2不推", tag: "bad", reason: "評價兩極：大毛孔使用無感且持妝抗油力弱，毛孔對決輸給Canmake。" },
+      { id: "cz4", cat: "CEZANNE", name: "調色底霜／飾底乳（粉色，圓管/SPF50+條裝）", stats: "3次｜3推", tag: "hot", reason: "淡粉色修飾氣色與透明感提亮，質地輕薄適合油肌，代購反映客人與同事狂掃60條。" },
+      { id: "cz5", cat: "CEZANNE", name: "小顏修容筆（#02 等色號）", stats: "2次｜2推", tag: "good", reason: "筆芯軟滑好暈染、顏色清透自然，走自然不失手路線，不用擔心變絡腮鬍。" },
+      { id: "cz6", cat: "CEZANNE", name: "雙眼皮眼線液筆（#02 自然棕 / #30 粉色陰影）", stats: "2次｜2推", tag: "good", reason: "筆尖極細、不易暈染，畫雙眼皮延伸、臥蠶下至陰影超自然。" },
+      { id: "cz7", cat: "CEZANNE", name: "影色淚袋筆（眼瞼下至筆）", stats: "2次｜2推", tag: "good", reason: "顏色非常百搭自然，輕鬆畫出眼瞼下至與臥蠶立體感、放大雙眼。" },
+      { id: "cz8", cat: "CEZANNE", name: "珠光修容霜／打亮（#02 等色號）", stats: "2次｜2推", tag: "good", reason: "開架打亮天花板，珠光細膩服貼、不顯毛孔，打亮對決中勝過Canmake。" },
+      { id: "cz9", cat: "CEZANNE", name: "三色遮瑕盤（高密着遮瑕盤 #00）", stats: "2次｜2推", tag: "good", reason: "質地服貼潤澤不卡紋，非常適合用來遮黑眼圈與提亮淚溝。" },
+      { id: "cz10", cat: "CEZANNE", name: "多用粉／濾鏡提亮遮瑕粉（#01 等色號）", stats: "2次｜1推 1普", tag: "mid", reason: "超紅的提亮遮瑕粉，粉質細不會太乾，適合眼下提亮或修飾毛孔。" },
+      { id: "cz11", cat: "CEZANNE", name: "自然霧面修容餅（#01）", stats: "1次｜1推", tag: "good", reason: "透膚感強、不易失手，適合畫鼻影與眼窩消腫。" },
+      { id: "cz12", cat: "CEZANNE", name: "持久潤澤唇膏（#101）", stats: "1次｜1推", tag: "good", reason: "質地水潤輕透、高保濕不黏膩。" },
+      { id: "cz13", cat: "CEZANNE", name: "唇線筆（#03）", stats: "1次｜1推", tag: "good", reason: "滑順好畫、顏色自然百搭且非常持久。" },
+      { id: "cz14", cat: "CEZANNE", name: "三色修容盤（#01 / #02 / #03）", stats: "1次｜1推", tag: "good", reason: "#03多一個提亮色但偏粉較挑妝容，更推薦買01、02最百搭。" },
+
+      { id: "mk1", cat: "其他美妝", name: "ROSY ROSA 多功能底妝粉撲（厚/薄款 Black Fiber）", stats: "3次｜3推", tag: "hot", reason: "手感紮實好推勻、妝效服貼不吃粉；厚款適合高遮瑕粉底、薄款適合流動性高底妝，全系列最推。" },
+      { id: "mk2", cat: "其他美妝", name: "Calypso Magic 魔法遮瑕液／膏", stats: "3次｜3推", tag: "hot", reason: "校色效果極佳（黃色款遮黑眼圈超神），薄薄一層遮8–9成，搭配粉撲拍開水潤不卡紋，常缺貨。" },
+      { id: "mk3", cat: "其他美妝", name: "KISSME 花漾美姬 睫毛膏卸除液", stats: "3次｜3推", tag: "hot", reason: "卸除力極強、溫和不熏眼，梳子刷頭塗上去等一下就能輕鬆擦掉防水睫毛膏。" },
+      { id: "mk4", cat: "其他美妝", name: "Albion 歡顏城蝶舞絲絨蜜粉餅（E大餅）", stats: "2次｜2推", tag: "good", reason: "日本購買價差大，上臉整體妝感精緻高級；但控油度較弱，推薦混油到混乾肌使用。" },
+      { id: "mk5", cat: "其他美妝", name: "ettusais 艾杜紗 潤唇精華", stats: "2次｜2推", tag: "good", reason: "斜口設計直接塗抹方便，滋潤度極高但不黏膩、去死皮有感（小缺點無防曬係數）。" },
+      { id: "mk6", cat: "其他美妝", name: "IHADA 藥用臉部防護粉／防護蜜粉餅", stats: "2次｜1推 1不推", tag: "mid", reason: "粉質細適合補妝（注意架上常單賣補充包）；但質地太保濕容易出油、傍晚易暗沉。" },
+      { id: "mk7", cat: "其他美妝", name: "肌膚之鑰 光采無瑕妝前凝霜", stats: "1次｜1推", tag: "good", reason: "用完粉底變超服貼，日幣貶值買最划算。" },
+      { id: "mk8", cat: "其他美妝", name: "Pmel 太陽花睫毛膏", stats: "1次｜1推", tag: "good", reason: "超級好刷完全不結塊，輕鬆刷出束感睫毛。" },
+      { id: "mk9", cat: "其他美妝", name: "KATE 控油蜜粉", stats: "1次｜1推", tag: "good", reason: "一拍瞬間把油光鎖住、像吸油面紙般乾爽，還能把毛孔柔焦得很漂亮。" },
+      { id: "mk10", cat: "其他美妝", name: "D-up 眼線筆", stats: "1次｜1推", tag: "good", reason: "超級好畫、能畫出很細的眼線，怎麼擦都不掉，新手也能駕馭。" },
+      { id: "mk11", cat: "其他美妝", name: "Love Liner 眼線液筆", stats: "1次｜1推", tag: "good", reason: "筆尖好描繪、不易斷水，日常實用度高。" },
+      { id: "mk12", cat: "其他美妝", name: "Love Liner 眼線膠筆", stats: "1次｜1推", tag: "good", reason: "顏色多、持久抗暈、滑順；筆芯形狀較長扁，非常適合畫內眼線。" },
+      { id: "mk13", cat: "其他美妝", name: "Primavista 控油底霜（寶可夢聯名款）", stats: "1次｜1推", tag: "good", reason: "控油效果很不錯，適合塗在容易出油的T字區。" },
+      { id: "mk14", cat: "其他美妝", name: "ELIXIR 怡麗絲爾 調色底霜", stats: "1次｜1推", tag: "good", reason: "調色潤色功能優秀、質地較滋潤，比較適合乾肌使用。" },
+      { id: "mk15", cat: "其他美妝", name: "KiSS 腮紅膏", stats: "1次｜1推", tag: "good", reason: "低飽和蜜桃三文魚色，水潤質地帶自然光澤，暖調膚色適合。" },
+      { id: "mk16", cat: "其他美妝", name: "Addiction 四色眼影（#009）", stats: "1次｜1推", tag: "good", reason: "配色與珠光細緻，適合氣質眼妝。" },
+      { id: "mk17", cat: "其他美妝", name: "Enamor 打亮（#03 新色）", stats: "1次｜1推", tag: "good", reason: "水光感打亮妝效，光澤細緻通透。" },
+      { id: "mk18", cat: "其他美妝", name: "SNIDEL 眼頰盤（#04）", stats: "1次｜1推", tag: "good", reason: "稍微容易飛粉，但粉質細膩、顏色配置柔和。" },
+      { id: "mk19", cat: "其他美妝", name: "SNIDEL 六色眼影盤（#01）", stats: "1次｜1推", tag: "good", reason: "同樣略易飛粉，但日常實用度高。" },
+      { id: "mk20", cat: "其他美妝", name: "SNIDEL 柔光腮紅（推薦 #05）", stats: "1次｜1推", tag: "good", reason: "腮紅粉質細緻、上臉顯氣色，05號色熱門。" },
+      { id: "mk21", cat: "其他美妝", name: "曼秀雷敦 薄荷潤唇膏（Lip Fondue 清涼款）", stats: "1次｜1推", tag: "good", reason: "透明帶淡淡細閃，塗起來涼涼的，可當唇蜜疊擦。" },
+
+      { id: "sk1", cat: "保養髮品", name: "ululis 護髮油（美容水高保濕 / vita.c / 水潤款）", stats: "3次｜2推 1不推", tag: "good", reason: "高保濕與vita.c黃瓶擦完手不黏、毛躁髮尾變順；避開水潤款（易變油頭、香味偏濃）。" },
+      { id: "sk2", cat: "保養髮品", name: "DUO 五效合一卸妝膏（黑色款／紅色款）", stats: "2次｜2推", tag: "good", reason: "卸得乾淨且洗後不緊繃；黑色適合T字毛孔、紅色適合兩頰保濕。" },
+      { id: "sk3", cat: "保養髮品", name: "KISS ME / Heroine make 睫毛精華液", stats: "2次｜2推", tag: "good", reason: "金標Premium美容成分豐富，低刺激且接睫毛可用。" },
+      { id: "sk4", cat: "保養髮品", name: "花王 CAPE 空氣感定型噴霧", stats: "2次｜1推 1不推", tag: "mid", reason: "噴霧細緻能定型；但部分人反映容易變硬結塊、有白屑，潮濕環境易塌。" },
+      { id: "sk5", cat: "保養髮品", name: "FANCL 溫和卸妝油", stats: "1次｜1推", tag: "good", reason: "乳化快、卸妝力好，日本購買價格有優勢。" },
+      { id: "sk6", cat: "保養髮品", name: "Royal 小金罐（67種美容成分蜂王乳保濕霜）", stats: "1次｜1推", tag: "good", reason: "滋潤度高，可做敷膜前打底；藥妝店常見。" },
+      { id: "sk7", cat: "保養髮品", name: "KOSE CoenRich Q10 夜間修護護手霜", stats: "1次｜1推", tag: "good", reason: "滋潤修護手部乾燥，香氣柔和、適合囤貨。" },
+      { id: "sk8", cat: "保養髮品", name: "CP lip 護唇精華", stats: "1次｜1推", tag: "good", reason: "睡前厚敷保濕力佳，舒緩唇部乾燥。" },
+      { id: "sk9", cat: "保養髮品", name: "Naris Nature Conc 藥用足部護理精華", stats: "1次｜1推", tag: "good", reason: "含尿素成分、預防足跟龜裂與乾燥粗糙，性價比高。" },
+      { id: "sk10", cat: "保養髮品", name: "BCL TSURURI 小鼻酵素凝膠筆", stats: "1次｜1推", tag: "good", reason: "矽膠刷頭搭配酵素與維他命C成分，針對鼻頭清潔。" },
+      { id: "sk11", cat: "保養髮品", name: "Quality 1st DERMA LASER 皇后眼膜／面膜（金色款）", stats: "1次｜1推", tag: "good", reason: "集中護理眼周與暗沉，藥妝店熱銷款。" },
+      { id: "sk12", cat: "保養髮品", name: "Loretta 蘿莉塔定型噴霧", stats: "1次｜1推", tag: "good", reason: "噴霧細緻不泛白、抗濕氣表現佳，騎車吹風不易亂。" },
+      { id: "sk13", cat: "保養髮品", name: "樂絲朵-L 護髮油", stats: "1次｜1推", tag: "good", reason: "質地輕盈、吸收快不油膩，價格親民。" },
+      { id: "sk14", cat: "保養髮品", name: "BOTANIST 洗髮精", stats: "1次｜1推", tag: "good", reason: "清潔與蓬鬆度平衡，香味持久。" },
+      { id: "sk15", cat: "保養髮品", name: "ORBIS 瞬效護髮髮膜", stats: "1次｜1推", tag: "good", reason: "油分少不黏膩，免沖洗護髮柔順感佳。" },
+      { id: "sk16", cat: "保養髮品", name: "FINO 髮膜", stats: "1次｜1不推", tag: "bad", reason: "滋潤度偏重、較難沖洗，潮濕天氣易顯厚重。" },
+
+      { id: "md1", cat: "藥品保健", name: "UHA 味覺糖 鐵＋葉酸軟糖", stats: "2次｜2推", tag: "good", reason: "酸甜軟糖好入口，補充鐵質與葉酸的日常保健選擇。" },
+      { id: "md2", cat: "藥品保健", name: "樂敦 THE LYPO 維他命C時空膠囊", stats: "2次｜2推", tag: "good", reason: "含維他命C與玻尿酸成分，日常保養熱門款。" },
+      { id: "md3", cat: "藥品保健", name: "合利他命 夜間修復錠（NIGHT RECOVER 80錠）", stats: "1次｜1推", tag: "good", reason: "無咖啡因配方，適合睡前補充休息營養。" },
+      { id: "md4", cat: "藥品保健", name: "ALINAMIN 製藥 合利他命A（紅標經典款）", stats: "1次｜1推", tag: "good", reason: "維生素B群配方，針對用眼與肩頸疲勞。" },
+      { id: "md5", cat: "藥品保健", name: "DHC 睡眠放鬆保健品（ねむリラク 30日分）", stats: "1次｜1推", tag: "good", reason: "幫助放鬆入睡的保健補充品。" },
+      { id: "md6", cat: "藥品保健", name: "DHC 藍莓速攻（60日分）", stats: "1次｜1推", tag: "good", reason: "含藍莓萃取與葉黃素，適合長時間使用3C產品者。" },
+      { id: "md7", cat: "藥品保健", name: "曼秀雷敦 Jinmart 蕁麻疹止癢藥膏", stats: "1次｜1推", tag: "good", reason: "止癢效果快，換季或皮膚發癢時方便備用。" },
+      { id: "md8", cat: "藥品保健", name: "Kowa 克潰精腸胃藥（隨身瓶）", stats: "1次｜1推", tag: "good", reason: "針對胃部不適與黏膜修護的隨身腸胃藥。" },
+      { id: "md9", cat: "藥品保健", name: "太田胃散（分包）", stats: "1次｜1推", tag: "good", reason: "緩解胃灼熱與消化不良，獨立分包方便攜帶。" },
+      { id: "md10", cat: "藥品保健", name: "小林製藥 扁桃腺發炎藥粉", stats: "1次｜1推", tag: "good", reason: "喉嚨不適初期備用，隨身包方便攜帶。" },
+      { id: "md11", cat: "藥品保健", name: "小林製藥 扁桃腺發炎噴霧", stats: "1次｜1推", tag: "good", reason: "噴頭設計方便居家使用，針對喉嚨局部不適。" },
+      { id: "md12", cat: "藥品保健", name: "小林製藥 氣管過敏止咳藥（ゴホナース）", stats: "1次｜1推", tag: "good", reason: "漢方配方，舒緩氣管敏感與咳嗽。" },
+      { id: "md13", cat: "藥品保健", name: "日本武田 咳嗽感冒錠（ベンザブロックT DX）", stats: "1次｜1推", tag: "good", reason: "針對感冒與咳嗽化痰的綜合藥品。" },
+      { id: "md14", cat: "藥品保健", name: "大正製藥 綜合感冒藥（黃金A微粒）", stats: "1次｜1推", tag: "good", reason: "日本家庭常備綜合感冒藥，緩解初期感冒症狀。" },
+      { id: "md15", cat: "藥品保健", name: "大正製藥 痱滋貼（口內炎貼片）", stats: "1次｜1推", tag: "good", reason: "貼片設計可保護嘴破處，吃東西時減少摩擦。" },
+      { id: "md16", cat: "藥品保健", name: "KOWA 鎮痛貼 EX", stats: "1次｜1推", tag: "good", reason: "針對肩膀痠痛與腰痛的鎮痛貼布。" },
+      { id: "md17", cat: "藥品保健", name: "Transino 美白丸", stats: "1次｜1推", tag: "good", reason: "需持續按說明服用一段時間的口服保養品。" },
+      { id: "md18", cat: "藥品保健", name: "UHA 味覺糖 輔酶Q10軟糖", stats: "1次｜1推", tag: "good", reason: "含輔酶Q10的軟糖型保健食品。" },
+      { id: "md19", cat: "藥品保健", name: "UHA 味覺糖 玫瑰果多酚軟糖", stats: "1次｜1推", tag: "good", reason: "含玫瑰果多酚，適合體態管理族群。" },
+      { id: "md20", cat: "藥品保健", name: "UHA 味覺糖 單葡萄糖基橙皮苷軟糖（血流ケア）", stats: "1次｜1推", tag: "good", reason: "主打維持末梢血液循環與手腳保暖。" },
+      { id: "md21", cat: "藥品保健", name: "UHA 味覺糖 葉黃素軟糖（瓶裝 10mg）", stats: "1次｜1推", tag: "good", reason: "藍莓口味軟糖，日常補充葉黃素。" },
+      { id: "md22", cat: "藥品保健", name: "樂敦 V系列眼藥水（黃鑽 / 藍鑽 / 綠鑽）", stats: "1次｜1推", tag: "good", reason: "依需求分級：黃鑽（隱眼疲勞）、藍鑽（一般疲勞）、綠鑽（乾眼）。" },
+      { id: "md23", cat: "藥品保健", name: "樂敦 C系列眼藥水（粉盒 / 藍盒）", stats: "1次｜1推", tag: "good", reason: "無防腐劑添加，戴隱形眼鏡也能使用（粉盒溫和、藍盒清涼）。" },
+
+      { id: "lf1", cat: "雜貨零食", name: "獅王 髒汙去漬小紅瓶", stats: "1次｜1推", tag: "good", reason: "滴在污漬上並用吸收墊輕壓可吸除咖啡、醬汁、粉底液，免水洗布料也適用。" },
+      { id: "lf2", cat: "雜貨零食", name: "Kobaru shimitori 隨身去漬筆", stats: "1次｜1推", tag: "good", reason: "體積小巧好攜帶，外出用餐沾到污漬時救急。" },
+      { id: "lf3", cat: "雜貨零食", name: "樂敦 me+me 隱眼定著液", stats: "1次｜1推", tag: "good", reason: "隱眼保濕定著液（非眼藥水），讓鏡片配戴更滑順舒適。" },
+      { id: "lf4", cat: "雜貨零食", name: "小林製藥 Breath Care 口氣清新膠囊", stats: "1次｜1推", tag: "good", reason: "餐後吞服維持口氣清新，聚餐約會好物。" },
+      { id: "lf5", cat: "雜貨零食", name: "KAO 花王 美白牙膏（Clear Clean Premium）", stats: "1次｜1推", tag: "good", reason: "主打亮白牙齒且不易造成酸軟感。" },
+      { id: "lf6", cat: "雜貨零食", name: "Hits Different 美白牙膏", stats: "1次｜1推", tag: "good", reason: "藥妝店熱門牙膏，適合常喝咖啡或茶的人。" },
+      { id: "lf7", cat: "雜貨零食", name: "Hamigakido 齒磨堂 專業修補牙膏（綠色）", stats: "1次｜1推", tag: "good", reason: "主打預防口臭與修護琺瑯質。" },
+      { id: "lf8", cat: "雜貨零食", name: "小林製藥 Nightmin 發熱安眠耳塞", stats: "1次｜1推", tag: "good", reason: "結合溫熱感與耳塞隔音，睡前助眠好物。" },
+      { id: "lf9", cat: "雜貨零食", name: "唐吉訶德 情熱價格 鼻腔擴張貼", stats: "1次｜1推", tag: "good", reason: "物理撐開鼻腔減輕鼻塞，分加強版與薄荷版。" },
+      { id: "lf10", cat: "雜貨零食", name: "治一郎 布丁", stats: "1次｜1推", tag: "good", reason: "口感濃郁滑順，熱門伴手禮甜點。" },
+      { id: "lf11", cat: "雜貨零食", name: "日本 7-11 浸潤巧克力脆餅", stats: "1次｜1推", tag: "good", reason: "巧克力充分浸潤酥脆麵包丁，超商熱門零食。" }
+    ];
+
+    const STATE_KEY = "jp_shopping_state_v5";
+    const CUSTOM_ITEMS_KEY = "jp_shopping_custom_items_v5";
+    const EDITED_ITEMS_KEY = "jp_shopping_edited_items_v5";
+
+    let state = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+    let customItems = JSON.parse(localStorage.getItem(CUSTOM_ITEMS_KEY) || "[]");
+    let editedItems = JSON.parse(localStorage.getItem(EDITED_ITEMS_KEY) || "{}");
+
+    // 遷移舊版 v4 資料
+    if (!Object.keys(state).length && localStorage.getItem("jp_shopping_state_v4")) {
+      state = JSON.parse(localStorage.getItem("jp_shopping_state_v4") || "{}");
+      customItems = JSON.parse(localStorage.getItem("jp_shopping_custom_items_v4") || "[]");
+      editedItems = JSON.parse(localStorage.getItem("jp_shopping_edited_items_v4") || "{}");
+    }
+
+    let activePage = location.hash ? decodeURIComponent(location.hash.slice(1)) : "Canmake";
+    if (activePage === "塞尚") activePage = "CEZANNE";
+    if (!PAGES.some(p => p.id === activePage)) activePage = "Canmake";
+
+    let filterMode = "all";
+    let hideSkip = false;
+    let query = "";
+
+    function getAllItems() {
+      const mergedDefaults = DEFAULT_ITEMS.map(it => editedItems[it.id] ? { ...it, ...editedItems[it.id] } : it);
+      return [...customItems, ...mergedDefaults];
+    }
+
+    function saveAll() {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      localStorage.setItem(CUSTOM_ITEMS_KEY, JSON.stringify(customItems));
+      localStorage.setItem(EDITED_ITEMS_KEY, JSON.stringify(editedItems));
+      renderNav();
+      updateHeroStats();
+    }
+
+    function updateHeroStats() {
+      const all = getAllItems();
+      let checked = 0, skip = 0;
+      all.forEach(it => {
+        const s = state[it.id] || {};
+        if (s.checked) checked++;
+        if (s.skip) skip++;
+      });
+      document.getElementById("heroSubtitle").textContent =
+        "總進度：已勾選 " + checked + " 項 ｜ 確定不買 " + skip + " 項 ｜ 全部 " + all.length + " 項";
+    }
+
+    function getCatStats(catId) {
+      const list = getAllItems().filter(it => it.cat === catId);
+      let checked = 0, skip = 0;
+      list.forEach(it => {
+        const s = state[it.id] || {};
+        if (s.checked) checked++;
+        if (s.skip) skip++;
+      });
+      return { total: list.length, checked, skip };
+    }
+
+    function switchPage(pageId) {
+      activePage = pageId;
+      location.hash = encodeURIComponent(pageId);
+      query = "";
+      renderNav();
+      renderPage();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("navTabs");
+      nav.innerHTML = "";
+      PAGES.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "nav-tab" + (activePage === p.id ? " active" : "");
+        if (p.id === "overview") {
+          btn.innerHTML = "<span>" + p.icon + " " + p.label + "</span>";
+        } else {
+          const st = getCatStats(p.id);
+          btn.innerHTML = "<span>" + p.icon + " " + p.label + "</span><span class='count-dot'>" + st.checked + "/" + st.total + "</span>";
+        }
+        btn.onclick = () => switchPage(p.id);
+        nav.appendChild(btn);
+      });
+    }
+
+    function tagClass(tag) {
+      if (tag === "hot") return "badge-hot";
+      if (tag === "good") return "badge-good";
+      if (tag === "bad") return "badge-bad";
+      if (tag === "custom") return "badge-custom";
+      return "badge-mid";
+    }
+
+    function tagLabel(it) {
+      if (it.stats) return it.stats;
+      if (it.tag === "hot") return "必買熱門";
+      if (it.tag === "good") return "推薦";
+      if (it.tag === "bad") return "避雷";
+      if (it.tag === "mid") return "觀望";
+      return "自訂想買";
+    }
+
+    const modal = document.getElementById("itemModal");
+    function openAddModal() {
+      document.getElementById("modalTitle").textContent = "新增採購品項";
+      document.getElementById("editItemId").value = "";
+      document.getElementById("itemCat").value = activePage === "overview" ? "Canmake" : activePage;
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemTag").value = "custom";
+      document.getElementById("itemReason").value = "";
+      document.getElementById("deleteItemBtn").style.display = "none";
+      modal.classList.add("open");
+      setTimeout(() => document.getElementById("itemName").focus(), 60);
+    }
+
+    function openEditModal(it) {
+      document.getElementById("modalTitle").textContent = "編輯品項內容";
+      document.getElementById("editItemId").value = it.id;
+      document.getElementById("itemCat").value = it.cat;
+      document.getElementById("itemName").value = it.name;
+      document.getElementById("itemTag").value = it.tag || "custom";
+      document.getElementById("itemReason").value = it.reason || "";
+      document.getElementById("deleteItemBtn").style.display = it.isCustom ? "block" : "none";
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    document.getElementById("openAddBtn").onclick = openAddModal;
+    document.getElementById("closeModalBtn").onclick = closeModal;
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    document.getElementById("itemForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editItemId").value;
+      const cat = document.getElementById("itemCat").value;
+      const name = document.getElementById("itemName").value.trim();
+      const tag = document.getElementById("itemTag").value;
+      const reason = document.getElementById("itemReason").value.trim() || "自行新增採購項目";
+
+      if (!name) return;
+
+      if (!id) {
+        const newId = "custom_" + Date.now();
+        customItems.unshift({ id: newId, cat, name, tag, reason, isCustom: true });
+        state[newId] = { checked: true, skip: false };
+      } else if (id.startsWith("custom_")) {
+        const idx = customItems.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          customItems[idx] = { ...customItems[idx], cat, name, tag, reason };
+        }
+      } else {
+        editedItems[id] = { cat, name, tag, reason };
+      }
+
+      saveAll();
+      closeModal();
+      if (activePage !== "overview" && activePage !== cat) {
+        switchPage(cat);
+      } else {
+        renderPage();
+      }
+    });
+
+    document.getElementById("deleteItemBtn").addEventListener("click", () => {
+      const id = document.getElementById("editItemId").value;
+      if (!id || !id.startsWith("custom_")) return;
+      if (confirm("確定要刪除這筆自訂品項嗎？")) {
+        customItems = customItems.filter(x => x.id !== id);
+        delete state[id];
+        saveAll();
+        closeModal();
+        renderPage();
+      }
+    });
+
+    function renderPage() {
+      const container = document.getElementById("pageContainer");
+      container.innerHTML = "";
+
+      if (activePage === "overview") {
+        renderOverview(container);
+        return;
+      }
+
+      const pageMeta = PAGES.find(p => p.id === activePage);
+      const st = getCatStats(activePage);
+      const pct = st.total ? Math.round((st.checked / st.total) * 100) : 0;
+
+      const progressCard = document.createElement("div");
+      progressCard.className = "progress-card";
+      progressCard.innerHTML =
+        "<div class='progress-card-top'>" +
+          "<div class='progress-title-area'>" +
+            "<div class='progress-icon'>" + pageMeta.icon + "</div>" +
+            "<div>" +
+              "<h2>" + pageMeta.label + " 採購清單</h2>" +
+              "<p>" + pageMeta.desc + "（已劃除不買 " + st.skip + " 項）</p>" +
+            "</div>" +
+          "</div>" +
+          "<div class='progress-counter'>" +
+            "<span class='big'>" + st.checked + "</span>" +
+            "<span class='small'>/ " + st.total + "</span>" +
+          "</div>" +
+        "</div>" +
+        "<div class='progress-track'>" +
+          "<div class='progress-bar' style='width: " + pct + "%'></div>" +
+        "</div>";
+      container.appendChild(progressCard);
+
+      const toolbar = document.createElement("div");
+      toolbar.className = "toolbar-card";
+      toolbar.innerHTML =
+        "<input type='search' class='search-box' id='pageSearch' value=\"" + query.replace(/"/g, "&quot;") + "\" placeholder='在「" + pageMeta.label + "」內搜尋品項、色號或功效...' />" +
+        "<div class='filter-row'>" +
+          "<div class='filter-group'>" +
+            "<button class='pill-btn " + (filterMode === "all" ? "active" : "") + "' data-mode='all'>全部 (" + st.total + ")</button>" +
+            "<button class='pill-btn " + (filterMode === "checked" ? "active" : "") + "' data-mode='checked'>已勾選 (" + st.checked + ")</button>" +
+            "<button class='pill-btn " + (filterMode === "undecided" ? "active" : "") + "' data-mode='undecided'>未決定 (" + (st.total - st.checked - st.skip) + ")</button>" +
+          "</div>" +
+          "<button class='pill-btn " + (hideSkip ? "active" : "") + "' id='hideSkipBtn'>隱藏確定不買</button>" +
+        "</div>";
+      container.appendChild(toolbar);
+
+      const listWrap = document.createElement("div");
+      container.appendChild(listWrap);
+
+      toolbar.querySelector("#pageSearch").addEventListener("input", (e) => {
+        query = e.target.value;
+        renderItemsOnly(listWrap);
+      });
+
+      toolbar.querySelectorAll(".pill-btn[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterMode = btn.dataset.mode;
+          renderPage();
+        });
+      });
+
+      toolbar.querySelector("#hideSkipBtn").addEventListener("click", () => {
+        hideSkip = !hideSkip;
+        renderPage();
+      });
+
+      renderItemsOnly(listWrap);
+    }
+
+    function renderItemsOnly(listWrap) {
+      listWrap.innerHTML = "";
+      const q = query.trim().toLowerCase();
+      const all = getAllItems();
+
+      const filtered = all.filter(it => {
+        if (it.cat !== activePage) return false;
+        const s = state[it.id] || {};
+        if (hideSkip && s.skip) return false;
+        if (filterMode === "checked" && !s.checked) return false;
+        if (filterMode === "undecided" && (s.checked || s.skip)) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || (it.reason || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        const emptyDiv = document.createElement("div");
+        emptyDiv.className = "empty";
+        emptyDiv.innerHTML = "此篩選條件下沒有商品<br><br>";
+        const btn = document.createElement("button");
+        btn.className = "pill-btn";
+        btn.textContent = "＋ 立即新增一筆到此分類";
+        btn.onclick = openAddModal;
+        emptyDiv.appendChild(btn);
+        listWrap.appendChild(emptyDiv);
+        return;
+      }
+
+      filtered.forEach(it => {
+        const s = state[it.id] || { checked: false, skip: false };
+        const card = document.createElement("div");
+        card.className = "item-card" + (s.checked ? " checked" : "") + (s.skip ? " skip" : "");
+
+        card.innerHTML =
+          "<div class='check-wrap'>" +
+            "<input type='checkbox' " + (s.checked ? "checked" : "") + " />" +
+          "</div>" +
+          "<div class='item-content'>" +
+            "<div class='item-header'>" +
+              "<span class='item-title'></span>" +
+              "<span class='badge " + tagClass(it.tag) + "'></span>" +
+            "</div>" +
+            "<div class='item-reason'></div>" +
+          "</div>" +
+          "<div class='card-actions'>" +
+            "<button class='mini-btn edit-btn' type='button'>編輯</button>" +
+            "<button class='mini-btn skip-btn' type='button'>" + (s.skip ? "已不買" : "不買") + "</button>" +
+          "</div>";
+
+        card.querySelector(".item-title").textContent = it.name;
+        card.querySelector(".badge").textContent = tagLabel(it);
+        card.querySelector(".item-reason").textContent = it.reason || "";
+
+        const checkbox = card.querySelector("input[type='checkbox']");
+        const content = card.querySelector(".item-content");
+        const editBtn = card.querySelector(".edit-btn");
+        const skipBtn = card.querySelector(".skip-btn");
+
+        const toggleCheck = () => {
+          const cur = state[it.id] || {};
+          const nextChecked = !cur.checked;
+          state[it.id] = {
+            checked: nextChecked,
+            skip: nextChecked ? false : cur.skip
+          };
+          saveAll();
+          renderPage();
+        };
+
+        checkbox.addEventListener("change", toggleCheck);
+        content.addEventListener("click", toggleCheck);
+
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openEditModal(it);
+        });
+
+        skipBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cur = state[it.id] || {};
+          const nextSkip = !cur.skip;
+          state[it.id] = {
+            skip: nextSkip,
+            checked: nextSkip ? false : cur.checked
+          };
+          saveAll();
+          renderPage();
+        });
+
+        listWrap.appendChild(card);
+      });
+    }
+
+    function renderOverview(container) {
+      const grid = document.createElement("div");
+      grid.className = "overview-grid";
+
+      PAGES.slice(1).forEach(p => {
+        const st = getCatStats(p.id);
+        const pct = st.total ? Math.round((st.checked / st.total) * 100) : 0;
+        const card = document.createElement("div");
+        card.className = "ov-card";
+        card.innerHTML =
+          "<div class='ov-top'>" +
+            "<span class='ov-title'>" + p.icon + " " + p.label + "</span>" +
+            "<span class='ov-arrow'>進入分頁 →</span>" +
+          "</div>" +
+          "<div class='ov-meta'>已勾選 " + st.checked + " 項 ｜ 確定不買 " + st.skip + " 項 ｜ 共 " + st.total + " 項</div>" +
+          "<div class='progress-track'>" +
+            "<div class='progress-bar' style='width: " + pct + "%'></div>" +
+          "</div>";
+        card.onclick = () => switchPage(p.id);
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+
+      const actions = document.createElement("div");
+      actions.className = "bottom-actions";
+      actions.innerHTML =
+        "<button class='action-btn' id='exportAllBtn'>複製全部已勾選清單</button>" +
+        "<button class='action-btn' id='backupJsonBtn'>匯出備份檔</button>" +
+        "<button class='action-btn' id='restoreJsonBtn'>匯入還原</button>" +
+        "<button class='action-btn' id='resetAllBtn'>重設勾選</button>" +
+        "<input type='file' id='restoreFileInput' accept='.json' style='display:none;' />";
+      container.appendChild(actions);
+
+      actions.querySelector("#exportAllBtn").onclick = () => {
+        const all = getAllItems();
+        const picked = all.filter(it => (state[it.id] || {}).checked);
+        if (!picked.length) {
+          alert("目前還沒有勾選任何商品喔！");
+          return;
+        }
+        const grouped = PAGES.slice(1).map(p => {
+          const sub = picked.filter(it => it.cat === p.id);
+          if (!sub.length) return "";
+          return "【" + p.label + "】\n" + sub.map((it, i) => "  " + (i + 1) + ". " + it.name).join("\n");
+        }).filter(Boolean).join("\n\n");
+
+        navigator.clipboard.writeText("日本採購清單（共 " + picked.length + " 項）：\n\n" + grouped).then(() => {
+          alert("已將 " + picked.length + " 項已勾選商品依分類複製到剪貼簿！");
+        });
+      };
+
+      actions.querySelector("#backupJsonBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify({ state, customItems, editedItems }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "jp-shopping-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        a.click();
+      };
+
+      const fileInput = actions.querySelector("#restoreFileInput");
+      actions.querySelector("#restoreJsonBtn").onclick = () => fileInput.click();
+      fileInput.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (data.state) state = data.state;
+            if (Array.isArray(data.customItems)) customItems = data.customItems;
+            if (data.editedItems) editedItems = data.editedItems;
+            saveAll();
+            renderPage();
+            alert("備份資料已成功還原！");
+          } catch {
+            alert("檔案格式錯誤，無法還原。");
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      actions.querySelector("#resetAllBtn").onclick = () => {
+        if (confirm("確定要清除全部 6 大分頁的勾選與「確定不買」紀錄嗎？（自訂新增的品項會保留）")) {
+          state = {};
+          saveAll();
+          renderPage();
+        }
+      };
+    }
+
+    renderNav();
+    updateHeroStats();
+    renderPage();
+  </script>
+</body>
+</html>
