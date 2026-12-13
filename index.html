@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>日本藥妝購物清單 🇯🇵</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #222222;
+      --sub: #666666;
+      --border: #e6e3dc;
+      --accent: #d96b78;
+      --accent-soft: #fdf0f2;
+      --green: #2e8b57;
+      --green-soft: #eef8f2;
+      --gray-btn: #f0eee9;
+      --danger: #8c8c8c;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .stats {
+      font-size: 12px;
+      color: var(--sub);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    input[type="search"] {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="search"]:focus { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px 2px;
+      font-size: 12px;
+      color: var(--sub);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sub);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8px 12px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sub);
+      margin: 16px 2px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: opacity 0.18s ease, background 0.18s ease;
+    }
+
+    /* 勾選已買狀態 */
+    .item-card.checked {
+      background: var(--green-soft);
+      border-color: #b9dec8;
+    }
+
+    /* 確定不買：整欄文字刪除線 + 淡化 */
+    .item-card.skip {
+      opacity: 0.48;
+      background: #f2f1ed;
+    }
+    .item-card.skip .item-content,
+    .item-card.skip .item-title,
+    .item-card.skip .item-reason,
+    .item-card.skip .badge {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: #777;
+    }
+
+    .check-wrap {
+      padding-top: 2px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .item-content {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-hot { background: #fff0e6; color: #c85a17; }
+    .badge-good { background: #eef6ff; color: #2563eb; }
+    .badge-mid { background: #f3f4f6; color: #4b5563; }
+    .badge-bad { background: #fee2e2; color: #b91c1c; }
+
+    .item-reason {
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .skip-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--gray-btn);
+      color: #555;
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .item-card.skip .skip-btn {
+      background: #444;
+      color: #fff;
+      border-color: #444;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+    footer {
+      max-width: 760px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>🇯🇵 日本藥妝採購清單</h1>
+      <div class="stats" id="statsText">已勾 0 / 不買 0</div>
+    </div>
+    <div class="search-row">
+      <input type="search" id="searchInput" placeholder="搜尋品牌、品項、色號或功效..." />
+    </div>
+    <div class="tabs" id="categoryTabs"></div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-group">
+      <button class="pill-btn active" data-mode="all">全部顯示</button>
+      <button class="pill-btn" data-mode="checked">已勾選</button>
+      <button class="pill-btn" data-mode="undecided">尚未決定</button>
+    </div>
+    <button class="pill-btn" id="toggleHideSkip">隱藏確定不買</button>
+  </div>
+
+  <main id="listContainer"></main>
+
+  <footer>
+    <button class="action-btn" id="exportBtn">📋 複製已勾選清單</button>
+    <button class="action-btn" id="resetBtn">↺ 重設所有勾選</button>
+  </footer>
+
+  <script>
+    const ITEMS = [
+      // 一、Canmake 專區
+      { id: "cm1", cat: "Canmake", name: "臥蠶淚袋專用盤（Plumpuku 01 / 02）", stats: "4次｜3推 1普", tag: "hot", reason: "霧面打底、珠光提亮與陰影一盤搞定，新手盲畫不翻車，02粉色系最推；少數評持久與顯色偏弱。" },
+      { id: "cm2", cat: "Canmake", name: "巧麗腮紅組（Powder Cheeks 愛心浮雕新版）", stats: "3次｜2推 1普", tag: "hot", reason: "細緻珍珠光澤、妝效澎潤，#P01杏仁草莓色連打亮都省了；重複疊加太多易顯紋理顆粒。" },
+      { id: "cm3", cat: "Canmake", name: "全方位遮瑕組（三色遮瑕盤 #04 等）", stats: "3次｜1推 2普", tag: "mid", reason: "遮瑕力高可調色，適合遮痘痘斑點；膏體偏乾，遮眼下黑眼圈容易乾卡。" },
+      { id: "cm4", cat: "Canmake", name: "水潤柔光打亮霜（Munyutto Highlighter）", stats: "3次｜1推 2不推", tag: "bad", reason: "水光感強但使用不當會帶走底妝、容易顯毛孔，油肌務必避開（出油後易災難）。" },
+      { id: "cm5", cat: "Canmake", name: "睫毛膏（非金屬刷頭款 / 01 / V01）", stats: "2次｜2推", tag: "good", reason: "完全不結塊、持久度極佳（比金屬頭款更不暈不掉），搭配燙睫毛器效果更神。" },
+      { id: "cm6", cat: "Canmake", name: "小顏修容餅（Shading Powder #01 / #05）", stats: "2次｜2推", tag: "good", reason: "#01顯色度高適合側臉輪廓修容；#05色調自然不會泛紅或顯髒。" },
+      { id: "cm7", cat: "Canmake", name: "腮紅霜／水潤腮紅霜（Cream Cheek #23 / #24 / P06）", stats: "2次｜2推", tag: "good", reason: "用手指也很好推開、能與底妝完美融合不卡色，有霧面與珠光（P系列）可選。" },
+      { id: "cm8", cat: "Canmake", name: "花漾戀愛修容組（Glow Fleur Cheeks）", stats: "2次｜2推", tag: "good", reason: "粉質細緻、附單獨打亮區，妝感清淡柔和不易顯紋理、新手好上手（新版更優秀）。" },
+      { id: "cm9", cat: "Canmake", name: "舒芙蕾眼彩組（Silky Souffle Eyes）", stats: "2次｜2推", tag: "good", reason: "粉質軟糯服貼、珠光非常細緻清淡漂亮、持久度不錯，喜歡自然妝感大推。" },
+      { id: "cm10", cat: "Canmake", name: "棉花糖蜜粉餅（Marshmallow Finish Powder）", stats: "2次｜1推 1普", tag: "mid", reason: "柔焦毛孔效果好、粉質綿密柔霧感；遮瑕度普通、不控油，大乾肌與大油肌不適合。" },
+      { id: "cm11", cat: "Canmake", name: "豐潤美唇染唇膏（Muchipuru Tint #03）", stats: "2次｜1推 1普", tag: "mid", reason: "整體顯色度高、妝感飽滿；但有評價認為不夠潤、有小涼感且持久度偏低。" },
+      { id: "cm12", cat: "Canmake", name: "睫毛復活液（Quick Lash Curler 黑色款）", stats: "2次｜1推 1不推", tag: "mid", reason: "可塑造束感睫毛；但膏體容易整坨黏在刷頭上結塊、卸妝麻煩。" },
+      { id: "cm13", cat: "Canmake", name: "淚袋細芯遮瑕筆（3mm 細芯臥蠶筆）", stats: "2次｜2不推", tag: "bad", reason: "質地偏硬、膏體容易結塊卡紋，臥蠶筆對決中直接落敗。" },
+      { id: "cm14", cat: "Canmake", name: "眼線膠筆（推薦 #02 深咖啡）", stats: "1次｜1推", tag: "good", reason: "滑順好畫不暈染，美妝博主直接囤超多支。" },
+      { id: "cm15", cat: "Canmake", name: "睫毛卸妝棒", stats: "1次｜1推", tag: "good", reason: "像睫毛膏一樣的刷頭設計，直接塗在睫毛上擦掉即可輕鬆卸除。" },
+      { id: "cm16", cat: "Canmake", name: "絲滑透亮打亮餅（烤餅打亮）", stats: "1次｜1推", tag: "good", reason: "烤餅粉質細緻、亮度可堆疊、不太顯紋理，新手也好上手。" },
+      { id: "cm17", cat: "Canmake", name: "小巧眼影調色盤（#03 粉色調 / 全霧面款）", stats: "1次｜1推", tag: "good", reason: "霧面粉質細緻、顯色與持久度高，小小一盤搞定眼影、臥蠶與眼線（全霧面款最值得收）。" },
+      { id: "cm18", cat: "Canmake", name: "完美霧面眉影盤（#09）", stats: "1次｜1推", tag: "good", reason: "全霧面、粉質細緻，適合淡顏自然妝，可兼顧眉毛與眼影。" },
+      { id: "cm19", cat: "Canmake", name: "金屬刷頭睫毛膏（Metalook Mascara）", stats: "1次｜1推", tag: "good", reason: "妝感非常自然、適合刷稀疏下睫毛、膏體沾取量適中不結塊。" },
+      { id: "cm20", cat: "Canmake", name: "護唇全系列（磨砂膏/精華/晚安唇膜/新版透明唇蜜）", stats: "1次｜1推", tag: "good", reason: "護唇類表現都很不錯；新版藍色透明唇蜜有涼感且採用矽膠刷頭更清潔（舊款易染色）。" },
+      { id: "cm21", cat: "Canmake", name: "武士刀眉筆（#01）", stats: "1次｜1推", tag: "good", reason: "武士刀筆芯很好勾勒、顯色度適中。" },
+      { id: "cm22", cat: "Canmake", name: "凹凸毛孔修飾霜（01 / 02 舒芙蕾妝前）", stats: "1次｜1推", tag: "good", reason: "填補凹陷效果佳，修飾毛孔與凹凸不平有感，毛孔對決勝出。" },
+      { id: "cm23", cat: "Canmake", name: "絲滑保濕蜜粉", stats: "1次｜1普", tag: "mid", reason: "保濕型蜜粉、粉撲親膚適合乾性膚質，但粉質表現普通。" },
+      { id: "cm24", cat: "Canmake", name: "棉花糖蜜粉餅 ~Abloom~（五色校色版）", stats: "1次｜1普", tag: "mid", reason: "包裝可愛，但粉質普通、不持妝、容易斑駁，內附粉撲廉價。" },
+      { id: "cm25", cat: "Canmake", name: "液態珠光眼影（#05）", stats: "1次｜1普", tag: "mid", reason: "推開不會太快乾、閃度漂亮，但05色號較普通。" },
+      { id: "cm26", cat: "Canmake", name: "雙色亮片眼影（Lame Mania）", stats: "1次｜1普", tag: "mid", reason: "超亮金閃，但會小掉亮片、黏著度普通。" },
+      { id: "cm27", cat: "Canmake", name: "三色眼影（Juicy Pure Eyes）", stats: "1次｜1普", tag: "mid", reason: "粉質與持久度不錯、好攜帶，但亮片顆粒比較粗。" },
+      { id: "cm28", cat: "Canmake", name: "眼影打底膏（軟管/盒裝兩款）", stats: "1次｜1普", tag: "mid", reason: "雖能讓眼影顯色但用量要極小，有其他替代方法可不用買。" },
+      { id: "cm29", cat: "Canmake", name: "毛孔修飾膏（Poreless Airy Base）", stats: "1次｜1普", tag: "mid", reason: "少量疊加有效柔焦毛孔且不與底妝打架，但必須卸乾淨否則易致粉刺災難。" },
+      { id: "cm30", cat: "Canmake", name: "水潤光澤妝前乳", stats: "1次｜1不推", tag: "bad", reason: "雖有珠光與潤色但需做好保濕，市面上類似替代品很多、不用特別買。" },
+      { id: "cm31", cat: "Canmake", name: "氣墊粉餅（粉色殼）", stats: "1次｜1不推", tag: "bad", reason: "粉質不細緻、暗沉嚴重、不控油、不持妝、遮瑕度中下。" },
+      { id: "cm32", cat: "Canmake", name: "小巧亮片盤（S01 / S02 八色純亮片盤）", stats: "1次｜1不推", tag: "bad", reason: "亮片不細緻、沒有底色、抓不牢會狂掉亮片散落全臉。" },
+      { id: "cm33", cat: "Canmake", name: "水潤唇膏／染色唇彩系列", stats: "1次｜1不推", tag: "bad", reason: "質地很乾、易顯唇紋。" },
+      { id: "cm34", cat: "Canmake", name: "絲滑豐潤唇膏（粉色金屬殼）", stats: "1次｜1不推", tag: "bad", reason: "顏色帶螢光感、不自然。" },
+
+      // 二、塞尚（CEZANNE）專區
+      { id: "cz1", cat: "塞尚", name: "臥蠶遮瑕筆（亮眼修飾臥蠶筆）", stats: "5次｜4推 1普", tag: "hot", reason: "手殘黨必備，好上色又滑順，輕畫一筆就澎潤自然（推01/02/米白），臥蠶筆對決直接勝出。" },
+      { id: "cz2", cat: "塞尚", name: "單色腮紅（Cheek Brush #03 / #04）", stats: "4次｜4推", tag: "hot", reason: "新手友善、顯色可疊加、刷出清透血色感，內附刷毛很軟；#04草莓牛奶色超嫩、#03適合新手。" },
+      { id: "cz3", cat: "塞尚", name: "毛孔隱形遮瑕膏／毛孔底霜", stats: "4次｜1推 1普 2不推", tag: "bad", reason: "評價兩極：大毛孔使用無感且持妝抗油力弱，毛孔對決輸給Canmake。" },
+      { id: "cz4", cat: "塞尚", name: "調色底霜／飾底乳（粉色，圓管/SPF50+條裝）", stats: "3次｜3推", tag: "hot", reason: "淡粉色修飾氣色與透明感提亮，質地輕薄適合油肌，代購反映客人與同事狂掃60條。" },
+      { id: "cz5", cat: "塞尚", name: "小顏修容筆（#02 等色號）", stats: "2次｜2推", tag: "good", reason: "筆芯軟滑好暈染、顏色清透自然，走自然不失手路線，不用擔心變絡腮鬍。" },
+      { id: "cz6", cat: "塞尚", name: "雙眼皮眼線液筆（#02 自然棕 / #30 粉色陰影）", stats: "2次｜2推", tag: "good", reason: "筆尖極細、不易暈染，畫雙眼皮延伸、臥蠶下至陰影超自然。" },
+      { id: "cz7", cat: "塞尚", name: "影色淚袋筆（眼瞼下至筆）", stats: "2次｜2推", tag: "good", reason: "顏色非常百搭自然，輕鬆畫出眼瞼下至與臥蠶立體感、放大雙眼。" },
+      { id: "cz8", cat: "塞尚", name: "珠光修容霜／打亮（#02 等色號）", stats: "2次｜2推", tag: "good", reason: "開架打亮天花板，珠光細膩服貼、不顯毛孔，打亮對決中勝過Canmake。" },
+      { id: "cz9", cat: "塞尚", name: "三色遮瑕盤（高密着遮瑕盤 #00）", stats: "2次｜2推", tag: "good", reason: "質地服貼潤澤不卡紋，非常適合用來遮黑眼圈與提亮淚溝。" },
+      { id: "cz10", cat: "塞尚", name: "多用粉／濾鏡提亮遮瑕粉（#01 等色號）", stats: "2次｜1推 1普", tag: "mid", reason: "超紅的提亮遮瑕粉（有博主用到見大鐵片），粉質細不會太乾，適合眼下提亮或修飾毛孔。" },
+      { id: "cz11", cat: "塞尚", name: "自然霧面修容餅（#01）", stats: "1次｜1推", tag: "good", reason: "透膚感強、不易失手，適合畫鼻影與眼窩消腫。" },
+      { id: "cz12", cat: "塞尚", name: "持久潤澤唇膏（#101）", stats: "1次｜1推", tag: "good", reason: "質地水潤輕透、高保濕不黏膩。" },
+      { id: "cz13", cat: "塞尚", name: "唇線筆（#03）", stats: "1次｜1推", tag: "good", reason: "滑順好畫、顏色自然百搭且非常持久。" },
+      { id: "cz14", cat: "塞尚", name: "三色修容盤（#01 / #02 / #03）", stats: "1次｜1推", tag: "good", reason: "#03多一個提亮色但偏粉較挑妝容，更推薦買01、02最百搭。" },
+
+      // 三、其他品牌美妝專區
+      { id: "mk1", cat: "其他美妝", name: "ROSY ROSA 多功能底妝粉撲（厚/薄款 Black Fiber）", stats: "3次｜3推", tag: "hot", reason: "手感紮實好推勻、妝效服貼不吃粉；厚款適合高遮瑕粉底、薄款適合流動性高底妝，全系列最推。" },
+      { id: "mk2", cat: "其他美妝", name: "Calypso Magic 魔法遮瑕液／膏", stats: "3次｜3推", tag: "hot", reason: "校色效果極佳（黃色款遮黑眼圈超神），薄薄一層遮8–9成，搭配粉撲拍開水潤不卡紋，常缺貨。" },
+      { id: "mk3", cat: "其他美妝", name: "KISSME 花漾美姬 睫毛膏卸除液", stats: "3次｜3推", tag: "hot", reason: "卸除力極強、溫和不熏眼，梳子刷頭塗上去等一下就能輕鬆擦掉防水睫毛膏。" },
+      { id: "mk4", cat: "其他美妝", name: "Albion 歡顏城蝶舞絲絨蜜粉餅（E大餅）", stats: "2次｜2推", tag: "good", reason: "日本購買價差大，上臉整體妝感精緻高級；但控油度較弱，推薦混油到混乾肌使用。" },
+      { id: "mk5", cat: "其他美妝", name: "ettusais 艾杜紗 潤唇精華", stats: "2次｜2推", tag: "good", reason: "斜口設計直接塗抹方便，滋潤度極高但不黏膩、去死皮有感（小缺點無防曬係數）。" },
+      { id: "mk6", cat: "其他美妝", name: "IHADA 藥用臉部防護粉／防護蜜粉餅", stats: "2次｜1推 1不推", tag: "mid", reason: "粉質細適合補妝（注意架上常單賣補充包）；但質地太保濕容易出油、傍晚易暗沉。" },
+      { id: "mk7", cat: "其他美妝", name: "肌膚之鑰 光采無瑕妝前凝霜", stats: "1次｜1推", tag: "good", reason: "用完粉底變超服貼，日幣貶值買最划算、後悔沒多買兩條。" },
+      { id: "mk8", cat: "其他美妝", name: "Pmel 太陽花睫毛膏", stats: "1次｜1推", tag: "good", reason: "超級好刷完全不結塊，輕鬆刷出超美束感睫毛。" },
+      { id: "mk9", cat: "其他美妝", name: "KATE 控油蜜粉", stats: "1次｜1推", tag: "good", reason: "一拍瞬間把油光鎖住、像吸油面紙般乾爽，還能把毛孔柔焦得很漂亮。" },
+      { id: "mk10", cat: "其他美妝", name: "D-up 眼線筆", stats: "1次｜1推", tag: "good", reason: "超級好畫、能畫出很細的眼線，怎麼擦都不掉，新手也能駕馭。" },
+      { id: "mk11", cat: "其他美妝", name: "Love Liner 眼線液筆", stats: "1次｜1推", tag: "good", reason: "筆尖好描繪、不易斷水，博主已用掉很多支。" },
+      { id: "mk12", cat: "其他美妝", name: "Love Liner 眼線膠筆", stats: "1次｜1推", tag: "good", reason: "顏色多、持久抗暈、滑順；筆芯形狀較長扁，非常適合畫內眼線。" },
+      { id: "mk13", cat: "其他美妝", name: "Primavista 控油底霜（寶可夢聯名款）", stats: "1次｜1推", tag: "good", reason: "控油效果很不錯，適合塗在容易出油的T字區。" },
+      { id: "mk14", cat: "其他美妝", name: "ELIXIR 怡麗絲爾 調色底霜", stats: "1次｜1推", tag: "good", reason: "調色潤色功能優秀、質地較滋潤，比較適合乾肌使用。" },
+      { id: "mk15", cat: "其他美妝", name: "KiSS 腮紅膏", stats: "1次｜1推", tag: "good", reason: "低飽和蜜桃三文魚色，水潤質地帶自然光澤，暖調膚色（Warm Tone）必愛。" },
+      { id: "mk16", cat: "其他美妝", name: "Addiction 四色眼影（#009）", stats: "1次｜1推", tag: "good", reason: "配色與珠光極美，想畫高貴千金妝必買。" },
+      { id: "mk17", cat: "其他美妝", name: "Enamor 打亮（#03 新色）", stats: "1次｜1推", tag: "good", reason: "專櫃等級的「溼漉漉水光打亮」妝感，光澤細緻通透。" },
+      { id: "mk18", cat: "其他美妝", name: "SNIDEL 眼頰盤（#04）", stats: "1次｜1推", tag: "good", reason: "稍微容易飛粉，但粉質細膩、顏色配置深得人心。" },
+      { id: "mk19", cat: "其他美妝", name: "SNIDEL 六色眼影盤（#01）", stats: "1次｜1推", tag: "good", reason: "同樣略易飛粉，但日常實用度高，博主已用到見鐵片。" },
+      { id: "mk20", cat: "其他美妝", name: "SNIDEL 柔光腮紅（推薦 #05）", stats: "1次｜1推", tag: "good", reason: "腮紅粉質非常好、上臉顯氣色，05號色超美。" },
+      { id: "mk21", cat: "其他美妝", name: "曼秀雷敦 薄荷潤唇膏（Lip Fondue 清涼款）", stats: "1次｜1推", tag: "good", reason: "透明帶淡淡細閃，塗起來涼涼的，可當 lip gloss 疊擦。" },
+
+      // 四、臉部、唇手足與髮品保養類
+      { id: "sk1", cat: "保養髮品", name: "ululis 護髮油（美容水高保濕 / vita.c / 水潤款）", stats: "3次｜2推 1不推", tag: "good", reason: "高保濕與vita.c黃瓶擦完手不黏、毛躁髮尾變順；避開水潤款（易變油頭、香味偏濃）。" },
+      { id: "sk2", cat: "保養髮品", name: "DUO 五效合一卸妝膏（黑色款／紅色款）", stats: "2次｜2推", tag: "good", reason: "卸得超乾淨且洗後不緊繃（比Banila co保濕）；黑色適合T字毛孔、紅色適合兩頰保濕。" },
+      { id: "sk3", cat: "保養髮品", name: "KISS ME / Heroine make 睫毛精華液", stats: "2次｜2推", tag: "good", reason: "Threads多人實測用完睫毛真的變長（金標Premium美容成分300% UP），低刺激且接睫毛可用。" },
+      { id: "sk4", cat: "保養髮品", name: "花王 CAPE 空氣感定型噴霧", stats: "2次｜1推 1不推", tag: "mid", reason: "噴霧細緻能定型；但部分人反映容易變硬結塊、有白屑，台灣濕氣重還是會塌。" },
+      { id: "sk5", cat: "保養髮品", name: "FANCL 溫和卸妝油", stats: "1次｜1推", tag: "good", reason: "網友盛讚「這輩子用過最好用的卸妝，沒有之一」，日本買價格超甜、囤三罐還不夠。" },
+      { id: "sk6", cat: "保養髮品", name: "Royal 小金罐（67種美容成分蜂王乳保濕霜）", stats: "1次｜1推", tag: "good", reason: "擦完臉非常嫩又滋潤，可做敷軟膜前打底；台灣買不到、大國藥妝獨家販售。" },
+      { id: "sk7", cat: "保養髮品", name: "KOSE CoenRich Q10 夜間修護護手霜", stats: "1次｜1推", tag: "good", reason: "手上的小顆粒感真的變淡了，香氣療癒、適合囤貨送朋友。" },
+      { id: "sk8", cat: "保養髮品", name: "CP lip 護唇精華", stats: "1次｜1推", tag: "good", reason: "唇紋救星！睡前塗一層超有感，保濕力極度持久。" },
+      { id: "sk9", cat: "保養髮品", name: "Naris Nature Conc 藥用足部護理精華", stats: "1次｜1推", tag: "good", reason: "含尿素成分、預防足跟龜裂與乾燥粗糙，日幣約730円 CP值高。" },
+      { id: "sk10", cat: "保養髮品", name: "BCL TSURURI 小鼻酵素凝膠筆", stats: "1次｜1推", tag: "good", reason: "矽膠刷頭搭配活酵素＋三種維他命C＋角栓溶解成分，針對鼻頭黑頭粉刺清潔。" },
+      { id: "sk11", cat: "保養髮品", name: "Quality 1st DERMA LASER 皇后眼膜／面膜（金色款）", stats: "1次｜1推", tag: "good", reason: "高濃度視黃醇＋穀胱甘肽集中護理眼周與暗沉，心齋橋藥妝店被搶到店員一直補貨。" },
+      { id: "sk12", cat: "保養髮品", name: "Loretta 蘿莉塔定型噴霧", stats: "1次｜1推", tag: "good", reason: "噴霧超細不泛白、抗濕氣超強，騎車吹風瀏海都不會亂。" },
+      { id: "sk13", cat: "保養髮品", name: "樂絲朵-L 護髮油", stats: "1次｜1推", tag: "good", reason: "質地超輕盈、擦完馬上吸收不油膩，價格便宜不心疼 CP值超高。" },
+      { id: "sk14", cat: "保養髮品", name: "BOTANIST 洗髮精", stats: "1次｜1推", tag: "good", reason: "控油力佳、到傍晚髮根依然蓬鬆，香味能持續一整天。" },
+      { id: "sk15", cat: "保養髮品", name: "ORBIS 瞬效護髮髮膜", stats: "1次｜1推", tag: "good", reason: "油分少完全不黏膩，早上擦一次柔順度可以撐到晚上。" },
+      { id: "sk16", cat: "保養髮品", name: "FINO 髮膜", stats: "1次｜1不推", tag: "bad", reason: "滑膩感超重又很黏、難沖洗，只適合乾燥的日本、不適合潮濕的台灣。" },
+
+      // 五、藥品、保健食品與眼藥水類
+      { id: "md1", cat: "藥品保健", name: "UHA 味覺糖 鐵＋葉酸軟糖", stats: "2次｜2推", tag: "good", reason: "Threads爆紅「經痛女孩的蜜糖」，持續吃一段時間生理期真的比較沒那麼痛。" },
+      { id: "md2", cat: "藥品保健", name: "樂敦 THE LYPO 維他命C時空膠囊", stats: "2次｜2推", tag: "good", reason: "含增強型VC＋速攻型VC＋低分子玻尿酸，美白兼提高免疫力（實測比DHC更有感）。" },
+      { id: "md3", cat: "藥品保健", name: "合利他命 夜間修復錠（NIGHT RECOVER 80錠）", stats: "1次｜1推", tag: "good", reason: "日本限定夜間加強版（無咖啡因），睡前吃隔天起床精神明顯變好。" },
+      { id: "md4", cat: "藥品保健", name: "ALINAMIN 製藥 合利他命A（紅標經典款）", stats: "1次｜1推", tag: "good", reason: "抗疲勞 No.1，針對長期用電腦導致的肩膀痠痛與眼睛乾澀。" },
+      { id: "md5", cat: "藥品保健", name: "DHC 睡眠放鬆保健品（ねむリラク 30日分）", stats: "1次｜1推", tag: "good", reason: "睡眠品質真的改善很多，吃完深眠有感、後悔沒多買幾袋。" },
+      { id: "md6", cat: "藥品保健", name: "DHC 藍莓速攻（60日分）", stats: "1次｜1推", tag: "good", reason: "溶出速度約3倍，含北歐野生藍莓180mg＋葉黃素，適合重度3C族與開車族。" },
+      { id: "md7", cat: "藥品保健", name: "曼秀雷敦 Jinmart 蕁麻疹止癢藥膏", stats: "1次｜1推", tag: "good", reason: "止癢速度快到驚人，遇到換季過敏或皮膚起疹發癢非常實用。" },
+      { id: "md8", cat: "藥品保健", name: "Kowa 克潰精腸胃藥（隨身瓶）", stats: "1次｜1推", tag: "good", reason: "可中和胃酸和修復胃黏膜，容易胃痛者隨身必備。" },
+      { id: "md9", cat: "藥品保健", name: "太田胃散（分包）", stats: "1次｜1推", tag: "good", reason: "緩解飲酒過量、胃灼熱與消化不良的日本經典胃藥，獨立分包好攜帶。" },
+      { id: "md10", cat: "藥品保健", name: "小林製藥 扁桃腺發炎藥粉", stats: "1次｜1推", tag: "good", reason: "喉嚨剛開始痛時立刻吃，冰涼消炎、隔天痛感減輕很多，方便隨身攜帶。" },
+      { id: "md11", cat: "藥品保健", name: "小林製藥 扁桃腺發炎噴霧", stats: "1次｜1推", tag: "good", reason: "功效與藥粉相同，適合放在家裡隨時噴患部。" },
+      { id: "md12", cat: "藥品保健", name: "小林製藥 氣管過敏止咳藥（ゴホナース）", stats: "1次｜1推", tag: "good", reason: "採用傳統中藥配方，可舒緩氣管敏感導致的久咳。" },
+      { id: "md13", cat: "藥品保健", name: "日本武田 咳嗽感冒錠（ベンザブロックT DX）", stats: "1次｜1推", tag: "good", reason: "藥妝店員極力推薦，可退燒治感冒，也能幫助化痰排出。" },
+      { id: "md14", cat: "藥品保健", name: "大正製藥 綜合感冒藥（黃金A微粒）", stats: "1次｜1推", tag: "good", reason: "日本家庭常備經典綜合感冒藥，緩解初期感冒症狀。" },
+      { id: "md15", cat: "藥品保健", name: "大正製藥 痱滋貼（口內炎貼片）", stats: "1次｜1推", tag: "good", reason: "造型像痘痘貼，長嘴破貼上去吃東西就不會痛，網友男友直接囤8盒。" },
+      { id: "md16", cat: "藥品保健", name: "KOWA 鎮痛貼 EX", stats: "1次｜1推", tag: "good", reason: "針對肩膀痠痛、腰痛的經典鎮痛貼布。" },
+      { id: "md17", cat: "藥品保健", name: "Transino 美白丸", stats: "1次｜1推", tag: "good", reason: "連續吃到第二瓶發現膚色真的變白一點，需堅持服用。" },
+      { id: "md18", cat: "藥品保健", name: "UHA 味覺糖 輔酶Q10軟糖", stats: "1次｜1推", tag: "good", reason: "容易疲累的人推薦，有吃的那天精神明顯比較好。" },
+      { id: "md19", cat: "藥品保健", name: "UHA 味覺糖 玫瑰果多酚軟糖", stats: "1次｜1推", tag: "good", reason: "主打減少體脂肪，適合愛吃零食又想體態管理者。" },
+      { id: "md20", cat: "藥品保健", name: "UHA 味覺糖 單葡萄糖基橙皮苷軟糖（血流ケア）", stats: "1次｜1推", tag: "good", reason: "幫助末梢血液循環，朋友親測對改善手腳冰冷有效。" },
+      { id: "md21", cat: "藥品保健", name: "UHA 味覺糖 葉黃素軟糖（瓶裝 10mg）", stats: "1次｜1推", tag: "good", reason: "藍莓口味軟糖，主打維持清晰視力、日常護眼。" },
+      { id: "md22", cat: "藥品保健", name: "樂敦 V系列眼藥水（黃鑽 / 藍鑽 / 綠鑽）", stats: "1次｜1推", tag: "good", reason: "依需求分級：黃鑽（戴隱眼疲勞）、藍鑽（一般用眼疲勞）、綠鑽（重度乾眼）。" },
+      { id: "md23", cat: "藥品保健", name: "樂敦 C系列眼藥水（粉盒 / 藍盒）", stats: "1次｜1推", tag: "good", reason: "無添加防腐劑，戴隱形眼鏡也能直接點（粉盒溫和、藍盒清涼）。" },
+
+      // 六、生活雜貨、口腔護理與伴手禮美食類
+      { id: "lf1", cat: "雜貨零食", name: "獅王 髒汙去漬小紅瓶", stats: "1次｜1推", tag: "good", reason: "滴在污漬上並用內附吸收墊輕壓即可吸走咖啡、醬汁、麻辣鍋、粉底液，不能水洗衣物也適用。" },
+      { id: "lf2", cat: "雜貨零食", name: "Kobaru shimitori 隨身去漬筆", stats: "1次｜1推", tag: "good", reason: "體積小巧好攜帶，穿淺色衣服出門吃美食的救急神物。" },
+      { id: "lf3", cat: "雜貨零食", name: "樂敦 me+me 隱眼定著液", stats: "1次｜1推", tag: "good", reason: "隱眼保濕定著液（非眼藥水），讓鏡片好戴、整天不乾澀不卡眼，適合出國拍照或看演唱會。" },
+      { id: "lf4", cat: "雜貨零食", name: "小林製藥 Breath Care 口氣清新膠囊", stats: "1次｜1推", tag: "good", reason: "吃完重口味食物後吞服，約會與聚餐必備小心機。" },
+      { id: "lf5", cat: "雜貨零食", name: "KAO 花王 美白牙膏（Clear Clean Premium）", stats: "1次｜1推", tag: "good", reason: "美白有感，而且不會有讓牙齒變薄、酸軟敏感的感覺。" },
+      { id: "lf6", cat: "雜貨零食", name: "Hits Different 美白牙膏", stats: "1次｜1推", tag: "good", reason: "松本清爆紅商品，常喝咖啡牙齒偏黃者可用，能清除部分茶漬。" },
+      { id: "lf7", cat: "雜貨零食", name: "Hamigakido 齒磨堂 專業修補牙膏（綠色）", stats: "1次｜1推", tag: "good", reason: "主打預防口臭與修護琺瑯質。" },
+      { id: "lf8", cat: "雜貨零食", name: "小林製藥 Nightmin 發熱安眠耳塞", stats: "1次｜1推", tag: "good", reason: "睡前裝上發熱貼片戴進耳朵，維持約20分鐘舒服溫熱感，隔絕噪音又助眠。" },
+      { id: "lf9", cat: "雜貨零食", name: "唐吉訶德 情熱價格 鼻腔擴張貼", stats: "1次｜1推", tag: "good", reason: "彈力條撐開鼻腔減輕鼻塞與打呼，鼻子過敏族必買（分加強版與薄荷版）。" },
+      { id: "lf10", cat: "雜貨零食", name: "治一郎 布丁", stats: "1次｜1推", tag: "good", reason: "口感濃郁到像在吃高級奶油醬，後悔在機場沒多帶兩盒上飛機。" },
+      { id: "lf11", cat: "雜貨零食", name: "日本 7-11 浸潤巧克力脆餅（しみこみチョコラスク）", stats: "1次｜1推", tag: "good", reason: "巧克力醬充分浸潤酥脆法國麵包丁，富含膳食纖維與鐵質，Threads網友狂推去日本必掃貨。" }
+    ];
+
+    const CATEGORIES = ["全部", "Canmake", "塞尚", "其他美妝", "保養髮品", "藥品保健", "雜貨零食"];
+    const STORAGE_KEY = "jp_shopping_list_state_v1";
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let currentCat = "全部";
+    let filterMode = "all"; // all | checked | undecided
+    let hideSkip = false;
+    let query = "";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function updateStats() {
+      let checked = 0;
+      let skip = 0;
+      ITEMS.forEach(it => {
+        const s = state[it.id] || {};
+        if (s.checked) checked++;
+        if (s.skip) skip++;
+      });
+      document.getElementById("statsText").textContent = `已勾 ${checked} / 不買 ${skip} / 共 ${ITEMS.length}`;
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (currentCat === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCat = cat;
+          renderTabs();
+          renderList();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function tagClass(tag) {
+      if (tag === "hot") return "badge-hot";
+      if (tag === "good") return "badge-good";
+      if (tag === "bad") return "badge-bad";
+      return "badge-mid";
+    }
+
+    function renderList() {
+      const container = document.getElementById("listContainer");
+      container.innerHTML = "";
+      const q = query.trim().toLowerCase();
+
+      const filtered = ITEMS.filter(it => {
+        const s = state[it.id] || {};
+        if (currentCat !== "全部" && it.cat !== currentCat) return false;
+        if (hideSkip && s.skip) return false;
+        if (filterMode === "checked" && !s.checked) return false;
+        if (filterMode === "undecided" && (s.checked || s.skip)) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || it.reason.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q))) {
+          return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty">找不到符合條件的商品 ✨</div>`;
+        return;
+      }
+
+      const catsToShow = currentCat === "全部" ? CATEGORIES.slice(1) : [currentCat];
+
+      catsToShow.forEach(cat => {
+        const group = filtered.filter(it => it.cat === cat);
+        if (!group.length) return;
+
+        const title = document.createElement("div");
+        title.className = "section-title";
+        title.innerHTML = `<span>${cat}</span><span>${group.length} 項</span>`;
+        container.appendChild(title);
+
+        group.forEach(it => {
+          const s = state[it.id] || { checked: false, skip: false };
+          const card = document.createElement("div");
+          card.className = "item-card" + (s.checked ? " checked" : "") + (s.skip ? " skip" : "");
+
+          card.innerHTML = `
+            <div class="check-wrap">
+              <input type="checkbox" ${s.checked ? "checked" : ""} aria-label="勾選 ${it.name}" />
+            </div>
+            <div class="item-content">
+              <div class="item-header">
+                <span class="item-title">${it.name}</span>
+                <span class="badge ${tagClass(it.tag)}">${it.stats}</span>
+              </div>
+              <div class="item-reason">${it.reason}</div>
+            </div>
+            <button class="skip-btn" type="button">${s.skip ? "已不買" : "不買"}</button>
+          `;
+
+          const checkbox = card.querySelector("input[type='checkbox']");
+          const content = card.querySelector(".item-content");
+          const skipBtn = card.querySelector(".skip-btn");
+
+          const toggleCheck = () => {
+            const cur = state[it.id] || {};
+            const nextChecked = !cur.checked;
+            state[it.id] = {
+              checked: nextChecked,
+              skip: nextChecked ? false : cur.skip
+            };
+            saveState();
+            renderList();
+          };
+
+          checkbox.addEventListener("change", toggleCheck);
+          content.addEventListener("click", toggleCheck);
+
+          skipBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const cur = state[it.id] || {};
+            const nextSkip = !cur.skip;
+            state[it.id] = {
+              skip: nextSkip,
+              checked: nextSkip ? false : cur.checked
+            };
+            saveState();
+            renderList();
+          });
+
+          container.appendChild(card);
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll(".pill-btn[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-btn[data-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterMode = btn.dataset.mode;
+        renderList();
+      });
+    });
+
+    document.getElementById("toggleHideSkip").addEventListener("click", (e) => {
+      hideSkip = !hideSkip;
+      e.target.classList.toggle("active", hideSkip);
+      renderList();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const picked = ITEMS.filter(it => (state[it.id] || {}).checked);
+      if (!picked.length) {
+        alert("目前還沒有勾選任何商品喔！");
+        return;
+      }
+      const text = "🇯🇵 我的日本採購清單：\n" + picked.map((it, idx) => `${idx + 1}. [${it.cat}] ${it.name}`).join("\n");
+      navigator.clipboard.writeText(text).then(() => {
+        alert(`已複製 ${picked.length} 項已勾選商品到剪貼簿！`);
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("確定要清除所有的勾選與「確定不買」紀錄嗎？")) {
+        state = {};
+        saveState();
+        renderList();
+      }
+    });
+
+    renderTabs();
+    updateStats();
+    renderList();
+  </script>
+</body>
+</html>
